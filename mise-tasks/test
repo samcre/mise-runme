@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#MISE description="Run plugin tests - install and execute tool"
+set -euo pipefail
+
+mise plugin link --force runme .
+mise cache clear
+mise install runme@3.14.0
+
+# Capture and display the output while also verifying it
+output=$(mise exec "runme@3.14.0" -- "runme" --version)
+echo "runme output: $output"
+
+if echo "$output" | grep -q 'runme version 3.14.0'; then
+    echo "✓ Tests passed"
+else
+    echo "✗ Test failed: expected version runme@3.14.0"
+    exit 1
+fi
